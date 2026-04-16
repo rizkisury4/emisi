@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Efisiensi Transportasi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #ede7f6;
+    }
+    .hero-banner {
+      background-image: linear-gradient(rgba(18, 33, 56, 0.55), rgba(18, 33, 56, 0.55)), url("bg-2.jpeg");
+      background-size: cover;
+      background-position: center;
+      border-radius: 14px;
+      min-height: 220px;
+      color: #fff;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .card-custom {
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .required {
+      color: red;
+    }
+    .result-panel {
+      background: #efefef;
+      border-radius: 10px;
+      padding: 42px 24px;
+      text-align: center;
+    }
+    .result-check {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #2ecc71;
+      color: #fff;
+      font-size: 56px;
+      line-height: 96px;
+      margin: 0 auto 20px;
+      font-weight: 700;
+    }    .result-value {
+      color: #27ae60;
+      font-size: 54px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+<div class="container mt-5 mb-5">
+  <header class="hero-banner">
+    <div>
+      <h1 class="fw-bold mb-2">Form Efisiensi Transportasi</h1>
+      <p class="mb-0 fs-5">Isi data perjalanan untuk menghitung penghematan emisi CO2.</p>
+    </div>
+  </header>
+
+  <form id="emisiForm">
+    <div class="card card-custom p-4 border-danger">
+      <label class="form-label fw-bold" for="nama">Nama <span class="required">*</span></label>
+      <select class="form-select" id="nama" required>
+        <option selected disabled>Choose</option>
+        <option>EDWIN BANGUN</option>
+        <option>RAHMI ASNIDAR HARAHAP</option>
+        <option>MOHAMMAD FARADHY</option>
+        <option>MAJUDDIN</option>
+        <option>MUHAMMAD NUR RAFIK</option>
+        <option>FEBRIAN ADIPUTRA</option>
+        <option>GUNAWAN SETIADI</option>
+        <option>AKIN SEPTIAWAN PERMONO</option>
+        <option>ELOK FAIQOH SAPTINING RATRI</option>
+        <option>ABDUL HADI</option>
+        <option>AGUSTINA GANDANANI</option>
+        <option>EDDY FAUZI EFFENDI</option>
+        <option>DEDI SAHENDRA</option>
+        <option>EKO WALUYO</option>
+        <option>DIAS FAHMI FAJRIN</option>
+        <option>SUTIO BAYUPRAKOSO</option>
+        <option>ASTRONAUT</option>
+        <option>ARIF AHSAN ASQA</option>
+        <option>ISNINDIAH OKTAFIANI</option>
+        <option>ANDRI SETIA PUTRA</option>
+        <option>NUGROHO WAHYUDI</option>
+        <option>ANNISA MELDA</option>
+        <option>NIKO BOBI SETYADI</option>
+        <option>ANDRI YANUAR ROSYAD</option>
+        <option>BAGUS NUGROHO</option>
+        <option>MOCHAMAD ALGIFARI FIRDAUSYA</option>
+        <option>DESTI PUTRI NURRAHMI</option>
+        <option>YOGI ARIES SANDHI</option>
+        <option>IS HARIANTO</option>
+        <option>NAUFAL BUDI WICAKSONO</option>
+        <option>AHMAD GERY ANNAHL</option>
+        <option>AUDREY PRAMESWARI ADININGTYAS</option>
+        <option>CHRESNA AJI RAMADHAN</option>
+        <option>ELVIANA DWI ANGGRAENI</option>
+        <option>MUHAMMAD FACHRI HUZAINI</option>
+        <option>RYAN SETYO WIDODO</option>
+        <option>HERAWATI DIAH PRAMUDIA W</option>
+        <option>DESI ARUM PUSPITA AYU</option>
+        <option>SRI RIZKY SUNDARI</option>
+        <option>FANYNINGRUM BUDI</option>
+        <option>ARRABI OKTAVIAN</option>
+        <option>ANDRI VIRGIORO</option>
+        <option>NISA CHUSDANAR ZUKHRUFIANI</option>
+        <option>ILHAM MUHYIDIN NABIL</option>
+        <option>ALDI SUMAPUTRA</option>
+        <option>ARWIDIA ANINDITO</option>
+        <option>DEVIA CATHERINA</option>
+        <option>ERNA SETYAWATI</option>
+        <option>FATIMAH FARAH MONA</option>
+        <option>ILHAM BHAKTI WICAKSONO</option>
+        <option>M. AQIL NURRAHMAN</option>
+        <option>KHOIRO UMA HANIFA</option>
+        <option>MOCHAMAD REVA FAUZAN IMAWAN</option>
+        <option>MUDRIK INFITHOR NURUL QUR'AN</option>
+        <option>MUHAMMAD FARREL ARGYARAFI</option>
+        <option>MUHAMMAD YUHRI DIO FADILA</option>
+        <option>SYAHNA SYAKINA</option>
+        <option>FIDA SALMA KHAMIDAH</option>
+        <option>SHIDQI IHSAN FADHILLAH</option>
+        <option>MUHAMMAD RHOBITH</option>
+        <option>MEYLISA HARISTI</option>
+        <option>AMINI RACHMAN</option>
+        <option>NABILA KURNIANTI</option>
+        <option>BASTANTA KRISTIAN</option>
+        <option>NURUL IZZA SALSABILA</option>
+        <option>MUHAMMAD ANNIS ZAKI</option>
+        <option>ANDRIYANTO</option>
+        <option>RATIH HERWAHYUNINGTYAS</option>
+        <option>BAGASKARA DWITYA</option>
+      </select>
+    </div>
+
+    <div class="card card-custom p-4">
+      <label class="form-label fw-bold">Pilihan Transportasi <span class="required">*</span></label>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="transport" id="ev" value="EV Pribadi / Transportasi Listrik Online" required>
+        <label class="form-check-label" for="ev">EV Pribadi / Transportasi Listrik Online</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="transport" id="bus" value="Bus Listrik / Transjakarta / Transportasi Umum" required>
+        <label class="form-check-label" for="bus">Bus Listrik / Transjakarta / Transportasi Umum</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="transport" id="jalan" value="Jalan Kaki / Sepeda" required>
+        <label class="form-check-label" for="jalan">Jalan Kaki / Sepeda</label>
+      </div>
+    </div>
+
+    <div class="card card-custom p-4">
+      <label class="form-label fw-bold">Jarak PP (km) <span class="required">*</span></label>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="jarak" id="jarak3" value="3" required>
+        <label class="form-check-label" for="jarak3">3</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="jarak" id="jarak4" value="4" required>
+        <label class="form-check-label" for="jarak4">4</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="jarak" id="jarak5" value="5" required>
+        <label class="form-check-label" for="jarak5">5</label>
+      </div>
+
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="jarak" id="jarak6" value="6" required>
+        <label class="form-check-label" for="jarak6">6</label>
+      </div>
+
+      <div class="form-check d-flex align-items-center">
+        <input class="form-check-input me-2" type="radio" name="jarak" id="jarakOther" value="other" required>
+        <label class="form-check-label me-2" for="jarakOther">Other:</label>
+        <input type="number" id="jarakInput" class="form-control w-50" placeholder="Isi jarak" min="0" step="0.1" disabled>
+      </div>
+    </div>
+
+    <div class="d-grid d-md-flex gap-2">
+      <button type="submit" class="btn btn-primary btn-lg">Submit</button>
+      <a class="btn btn-outline-dark btn-lg" href="admin.html">Admin</a>
+    </div>
+  </form>
+</div>
+
+<div class="modal fade" id="hasilModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content rounded-4">
+      <div class="modal-header border-0 pb-0">
+        <h2 class="modal-title fs-2">Hasil Emisi</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pt-2 pb-4">
+        <div class="result-panel">
+          <div class="result-check">&#10003;</div>          <h3 class="fw-bold mb-3">Terima Kasih Telah Mencatat Efisiensi BBM</h3>
+          <p class="fs-2 mb-3">Halo <strong id="hasilNama"></strong></p>
+          <p class="fs-2 mb-4">Anda telah berhasil menghemat emisi:</p>
+          <p class="result-value mb-0"><span id="hasilEmisi"></span> kg CO2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const API_URL = "api/submissions.php";  const FAKTOR_DASAR = 9.585 / 40;
+  const FAKTOR_EMISI = {
+    "EV Pribadi / Transportasi Listrik Online": 0.12425,
+    "Bus Listrik / Transjakarta / Transportasi Umum": 0.12425,
+    "Jalan Kaki / Sepeda": 0
+  };
+
+  const form = document.getElementById("emisiForm");
+  const namaSelect = document.getElementById("nama");
+  const jarakOptions = document.querySelectorAll('input[name="jarak"]');
+  const jarakInput = document.getElementById("jarakInput");
+  const hasilNama = document.getElementById("hasilNama");
+  const hasilEmisi = document.getElementById("hasilEmisi");  const hasilModal = new bootstrap.Modal(document.getElementById("hasilModal"));
+
+  function getJarakValue() {
+    const jarakTerpilih = document.querySelector('input[name="jarak"]:checked');
+    if (!jarakTerpilih) return NaN;
+    if (jarakTerpilih.value !== "other") return Number(jarakTerpilih.value);
+    return Number(jarakInput.value);
+  }
+
+  async function saveToDatabase(payload) {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Gagal menyimpan data ke database.");
+    }
+  }
+
+  jarakOptions.forEach((option) => {
+    option.addEventListener("change", () => {
+      const isOther = option.id === "jarakOther" && option.checked;
+      jarakInput.disabled = !isOther;
+      jarakInput.required = isOther;
+      if (isOther) {
+        jarakInput.focus();
+      } else {
+        jarakInput.value = "";
+      }
+    });
+  });
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const nama = namaSelect.value;
+    const transportRadio = document.querySelector('input[name="transport"]:checked');
+    const jarak = getJarakValue();
+
+    if (namaSelect.selectedIndex === 0 || !transportRadio || !Number.isFinite(jarak) || jarak <= 0) {
+      form.reportValidity();
+      return;
+    }
+
+    const transport = transportRadio.value;
+    const emisi = FAKTOR_EMISI[transport] ?? 0;
+    const emisiDikeluarkan = emisi * jarak;
+    const emisiDasar = jarak * FAKTOR_DASAR;
+    const penghematan = transport === "Jalan Kaki / Sepeda"
+      ? emisiDasar
+      : emisiDasar - emisiDikeluarkan;
+
+    try {
+      await saveToDatabase({ nama, transport, jarak });
+    } catch (error) {
+      alert(error.message);
+      return;
+    }
+
+    hasilNama.textContent = nama;    hasilEmisi.textContent = penghematan.toLocaleString("id-ID", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 5
+    });
+
+    hasilModal.show();
+    form.reset();
+    jarakInput.value = "";
+    jarakInput.disabled = true;
+    jarakInput.required = false;
+  });
+</script>
+</body>
+</html>

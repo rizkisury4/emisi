@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Data Emisi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #eef2f8;
+    }
+    .admin-header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }    .action-cell {
+      min-width: 160px;
+    }
+  </style>
+</head>
+<body>
+<div class="container mt-4 mb-5">
+  <div class="admin-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+    <div>
+      <h1 class="h3 mb-1">Admin Panel Data Emisi</h1>
+      <p class="mb-0">Kelola data submit dari form utama.</p>
+    </div>
+    <a href="index.html" class="btn btn-light">Kembali ke Form</a>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div id="loginBox">
+        <label for="adminPin" class="form-label fw-bold">PIN Admin</label>
+        <div class="d-flex gap-2">
+          <input id="adminPin" type="password" class="form-control" placeholder="Masukkan PIN">
+          <button id="loginBtn" class="btn btn-primary" type="button">Masuk</button>
+        </div>
+        <small id="loginError" class="text-danger d-none">PIN salah.</small>
+      </div>
+
+      <div id="adminBox" class="d-none">
+        <div class="d-flex gap-2 mb-3 flex-wrap">
+          <button id="refreshBtn" class="btn btn-outline-primary" type="button">Refresh</button>
+          <button id="deleteAllBtn" class="btn btn-outline-danger" type="button">Hapus Semua Data</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-striped align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>Nama</th>
+                <th>Transportasi</th>
+                <th>Jarak PP (km)</th>
+                <th>Emisi</th>
+                <th>Emisi Dikeluarkan</th>
+                <th>Penghematan</th>                <th class="action-cell">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_URL = "api/submissions.php";
+  const ADMIN_PIN = "123456";  const FAKTOR_EMISI = {
+    "EV Pribadi / Transportasi Listrik Online": 0.12425,
+    "Bus Listrik / Transjakarta / Transportasi Umum": 0.12425,
+    "Jalan Kaki / Sepeda": 0
+  };
+
+  const loginBox = document.getElementById("loginBox");
+  const adminBox = document.getElementById("adminBox");
+  const adminPin = document.getElementById("adminPin");
+  const loginBtn = document.getElementById("loginBtn");
+  const loginError = document.getElementById("loginError");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const deleteAllBtn = document.getElementById("deleteAllBtn");
+  const tableBody = document.getElementById("tableBody");
+
+  let rowsCache = [];
+
+  function esc(text) {
+    return String(text)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function fmt(value, max) {
+    return Number(value).toLocaleString("id-ID", {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: max
+    });
+  }
+
+  async function api(method, body, query = "") {
+    const response = await fetch(`${API_URL}${query}`, {
+      method,
+      headers: {
+        "Content-Type": "application/json;charset=utf-8"
+      },
+      body: body ? JSON.stringify(body) : undefined
+    });
+
+    const data = await response.json();
+    if (!response.ok || !data.success) {
+      throw new Error(data.message || "Permintaan gagal.");
+    }
+
+    return data;
+  }
+
+  async function loadTable() {
+    const result = await api("GET");
+    rowsCache = result.data || [];
+
+    tableBody.innerHTML = "";
+    if (!rowsCache.length) {
+      tableBody.innerHTML = '<tr><td colspan="9" class="text-center text-muted">Belum ada data.</td></tr>';
+      return;
+    }
+
+    rowsCache.forEach((row) => {      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${esc(row.id)}</td>
+        <td>${esc(row.created_at || "")}</td>
+        <td>${esc(row.nama)}</td>
+        <td>${esc(row.transport)}</td>
+        <td>${esc(fmt(row.jarak, 2))}</td>
+        <td>${esc(fmt(row.emisi, 5))}</td>
+        <td>${esc(fmt(row.emisi_dikeluarkan, 5))}</td>
+        <td>${esc(fmt(row.penghematan, 5))}</td>        <td class="action-cell">
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-warning btn-edit" data-id="${row.id}">Edit</button>
+            <button class="btn btn-sm btn-danger btn-delete" data-id="${row.id}">Hapus</button>
+          </div>
+        </td>
+      `;
+      tableBody.appendChild(tr);
+    });
+  }
+
+  loginBtn.addEventListener("click", async () => {
+    if (adminPin.value !== ADMIN_PIN) {
+      loginError.classList.remove("d-none");
+      return;
+    }
+
+    loginError.classList.add("d-none");
+    loginBox.classList.add("d-none");
+    adminBox.classList.remove("d-none");
+
+    try {
+      await loadTable();
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  refreshBtn.addEventListener("click", async () => {
+    try {
+      await loadTable();
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  deleteAllBtn.addEventListener("click", async () => {
+    const ok = window.confirm("Yakin ingin menghapus semua data?");
+    if (!ok) return;
+
+    try {
+      await api("DELETE", null, "?all=1");
+      await loadTable();
+    } catch (error) {
+      alert(error.message);
+    }
+  });
+
+  tableBody.addEventListener("click", async (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+
+    if (target.classList.contains("btn-delete")) {
+      const id = Number(target.dataset.id);
+      if (!id) return;
+
+      const ok = window.confirm("Yakin ingin menghapus data ini?");
+      if (!ok) return;
+
+      try {
+        await api("DELETE", { id });
+        await loadTable();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    if (target.classList.contains("btn-edit")) {
+      const id = Number(target.dataset.id);
+      const current = rowsCache.find((item) => Number(item.id) === id);
+      if (!current) return;
+
+      const nama = window.prompt("Nama", current.nama || "");
+      if (!nama) return;
+
+      const transport = window.prompt(
+        "Transportasi (harus persis salah satu opsi yang valid)",
+        current.transport || ""
+      );
+      if (!transport || !(transport in FAKTOR_EMISI)) {
+        alert("Transportasi tidak valid.");
+        return;
+      }
+
+      const jarakText = window.prompt("Jarak PP (km)", String(current.jarak || ""));
+      const jarak = Number(jarakText);
+      if (!Number.isFinite(jarak) || jarak <= 0) {
+        alert("Jarak harus angka > 0.");
+        return;
+      }
+      try {
+        await api("PUT", { id, nama, transport, jarak });
+        await loadTable();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+  });
+</script>
+</body>
+</html>
